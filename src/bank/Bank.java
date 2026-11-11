@@ -1,0 +1,90 @@
+package bank;
+
+import bankaccount.BankAccount;
+import user.User;
+
+import java.util.ArrayList;
+
+public class Bank {
+    private ArrayList<User> users;
+    private  User loggedUser;
+
+    public Bank(){
+        loggedUser = null;
+        users = new ArrayList<>();
+    }
+
+    public User getLoggedUser() {
+        return this.loggedUser;
+    }
+
+    public void createUser(String name, String password){
+        BankAccount newAccount = new BankAccount();
+        User newUser = new User(name, password, newAccount);
+        users.add(newUser);
+    }
+
+    public void login(String name,String password){
+        User target = this.findUser(name);
+        if(target == null){
+            System.out.println("No User Found");
+            return ;
+        } else if (!(target.getPassword().equals(password))) {
+            System.out.println("Invalid Password");
+            return;
+        }
+        this.loggedUser = target;
+        System.out.println("Logged in !");
+    };
+
+    public BankAccount accessBankAccount() {
+        if (loggedUser == null){
+            System.out.println("Can´t access account, no user logged in");
+            return null;
+        }
+      return loggedUser.getBankAccount();
+
+    };
+
+    public void logout() {
+        this.loggedUser = null;
+        System.out.println("Logged out!");
+    };
+
+    public boolean loginCheck() {
+        return this.loggedUser != null;
+    }
+
+    public  User findUser(String queryString){
+        User result = null;
+        for (int index = 0; index < users.size(); index++){
+            if(users.get(index).getName().equals(queryString)){
+                result = users.get(index);
+            }
+        }
+        return result;
+    };
+
+    public void transfer(String destinationAccount,double amount) {
+        User source = this.getLoggedUser();
+        User destination = this.findUser(destinationAccount);
+        if(destination == null)  {
+            System.out.println("Transaction failed, destination Account not found");
+        }  else if (source == null){
+            System.out.println("Transaction failed, no user is logged in");
+        }
+        else if(destination == source) {
+            System.out.println("Transaction failed, cant transfer to self");
+        }
+        else if(!source.getBankAccount().withdraw(amount) ){
+            if (amount <= 0.0) {
+                System.out.println("Transaction canceled, invalid amount");
+            } else  {
+                System.out.println("Transaction canceled, insufficient funds");
+            }
+        } else {
+            destination.getBankAccount().deposit(amount);
+            System.out.println("Transaction successfully deposited to " + destination.getName());
+        }
+    }
+}
