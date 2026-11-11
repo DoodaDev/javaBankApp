@@ -28,7 +28,8 @@ public class BankAccount {
             System.out.println("Amount must be a Value Higher then zero");
         }
         else  {
-            Transaction transaction = new Transaction(amount,"Depositing " + amount + " to Account");
+            Transaction transaction = new Transaction(amount);
+            transaction.setTransferType(Transaction.transactionTypes.DEPOSIT);
             this.transactions.add(transaction);
             this.balance = this.balance + amount;
         }
@@ -40,7 +41,8 @@ public class BankAccount {
             return false;
         }
         if (this.balance >= amount) {
-            Transaction transaction = new Transaction(amount,"Withdrawing " + amount + " from Account");
+            Transaction transaction = new Transaction(amount);
+            transaction.setTransferType(Transaction.transactionTypes.WITHDRAW);
             this.transactions.add(transaction);
             this.balance = this.balance - amount;
             return true;

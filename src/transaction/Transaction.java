@@ -15,10 +15,9 @@ public class Transaction {
     }
     private transactionTypes currentType = transactionTypes.INVALID;
 
-    public Transaction(double amount,String description){
+    public Transaction(double amount){
         this.time = LocalDate.now();
         this.amount = amount;
-        this.description = description;
     }
 
     public double getAmount() {
