@@ -6,11 +6,14 @@ public class Transaction {
     private LocalDate time;
     private double amount;
     private String description;
-    public enum transactionType {
+    public enum transactionTypes {
         WITHDRAW,
         DEPOSIT,
-        TRANSFER
+        TRANSFERSOURCE,
+        TRANSFERDESTINATION,
+        INVALID
     }
+    private transactionTypes currentType = transactionTypes.INVALID;
 
     public Transaction(double amount,String description){
         this.time = LocalDate.now();
@@ -31,25 +34,30 @@ public class Transaction {
     }
 
     public void setDescription() {
-        if(this.transferType.equals("widrawel")){
-            this.description = "Withdrawel of" + this.amount;
-        } else if (this.transferType.equals("deposit")) {
-            this.description = "Deposit of" + this.amount;
-        } else if (this.transferType.equals("transferSource")){
-            this.description = "Transfer of" + this.amount;
-        }  else if (this.transferType.equals("transferDestination")){
-            this.description = + this.amount + " was transfered to your Account";
-        } else {
-            this.description = "Invalid Transfertype was given";
-        }
-
-        switch () {
+        switch (this.currentType) {
+            case INVALID:
+                this.description = "No Transfertype was Set";
+                break;
+            case DEPOSIT:
+                this.description = "Deposit of " + this.amount;
+                break;
+            case WITHDRAW:
+                this.description = "Withdrawing " + this.amount;
+                break;
+            case TRANSFERSOURCE:
+                this.description = "Transfering " + this.amount;
+                break;
+            case TRANSFERDESTINATION:
+                this.description = this.amount + " was tranfered to your Account";
+                break;
+            default:
+                this.description = "No valid Transfertype was Set";
 
         }
     }
 
-    public void setTransferType(String transferType) {
-        this.transferType = transferType;
+    public void setTransferType(transactionTypes newType) {
+        this.currentType = newType;
         setDescription();
     }
 }
