@@ -1,6 +1,7 @@
 package bank;
 
 import bankaccount.BankAccount;
+import transaction.Transaction;
 import user.User;
 
 import java.util.ArrayList;
@@ -76,14 +77,14 @@ public class Bank {
         else if(destination == source) {
             System.out.println("Transaction failed, cant transfer to self");
         }
-        else if(!source.getBankAccount().withdraw(amount) ){
+        else if(!source.getBankAccount().withdraw(amount, Transaction.TransactionType.TRANSFERSOURCE) ){
             if (amount <= 0.0) {
                 System.out.println("Transaction canceled, invalid amount");
             } else  {
                 System.out.println("Transaction canceled, insufficient funds");
             }
         } else {
-            destination.getBankAccount().deposit(amount);
+            destination.getBankAccount().deposit(amount, Transaction.TransactionType.TRANSFERDESTINATION);
             System.out.println("Transaction successfully deposited to " + destination.getName());
         }
     }

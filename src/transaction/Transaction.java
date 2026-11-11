@@ -6,14 +6,14 @@ public class Transaction {
     private LocalDate time;
     private double amount;
     private String description;
-    public enum transactionTypes {
+    public enum TransactionType {
         WITHDRAW,
         DEPOSIT,
         TRANSFERSOURCE,
         TRANSFERDESTINATION,
         INVALID
     }
-    private transactionTypes currentType = transactionTypes.INVALID;
+    private TransactionType currentType = TransactionType.INVALID;
 
     public Transaction(double amount){
         this.time = LocalDate.now();
@@ -55,7 +55,7 @@ public class Transaction {
         }
     }
 
-    public void setTransferType(transactionTypes newType) {
+    public void setTransferType(TransactionType newType) {
         this.currentType = newType;
         setDescription();
     }

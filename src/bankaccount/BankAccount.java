@@ -8,6 +8,7 @@ public class BankAccount {
     private String accountNumber;
     private double balance;
     private ArrayList<Transaction> transactions;
+    private boolean isTransfer;
 
     public BankAccount() {
         this.accountNumber = UUID.randomUUID().toString();
@@ -24,25 +25,33 @@ public class BankAccount {
     }
 
     public void deposit(double amount){
+        deposit(amount, Transaction.TransactionType.DEPOSIT);
+    };
+
+    public void deposit(double amount, Transaction.TransactionType type){
         if (amount <= 0.0) {
             System.out.println("Amount must be a Value Higher then zero");
         }
         else  {
             Transaction transaction = new Transaction(amount);
-            transaction.setTransferType(Transaction.transactionTypes.DEPOSIT);
+            transaction.setTransferType(type);
             this.transactions.add(transaction);
             this.balance = this.balance + amount;
         }
-    };
+    }
 
     public boolean withdraw(double amount){
+       return withdraw(amount, Transaction.TransactionType.WITHDRAW);
+    };
+
+    public boolean withdraw(double amount, Transaction.TransactionType type){
         if (amount <= 0.0) {
             System.out.println("Amount must be a Value Higher then zero");
             return false;
         }
         if (this.balance >= amount) {
             Transaction transaction = new Transaction(amount);
-            transaction.setTransferType(Transaction.transactionTypes.WITHDRAW);
+            transaction.setTransferType(Transaction.TransactionType.WITHDRAW);
             this.transactions.add(transaction);
             this.balance = this.balance - amount;
             return true;
