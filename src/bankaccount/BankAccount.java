@@ -8,7 +8,6 @@ public class BankAccount {
     private String accountNumber;
     private double balance;
     private ArrayList<Transaction> transactions;
-    private boolean isTransfer;
 
     public BankAccount() {
         this.accountNumber = UUID.randomUUID().toString();
@@ -51,7 +50,7 @@ public class BankAccount {
         }
         if (this.balance >= amount) {
             Transaction transaction = new Transaction(amount);
-            transaction.setTransferType(Transaction.TransactionType.WITHDRAW);
+            transaction.setTransferType(type);
             this.transactions.add(transaction);
             this.balance = this.balance - amount;
             return true;
