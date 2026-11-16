@@ -28,6 +28,10 @@ public class Transaction {
         return this.description;
     }
 
+    public TransactionType getCurrentType() {
+        return currentType;
+    }
+
     public LocalDate getTime() {
         return this.time;
     }

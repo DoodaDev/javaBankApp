@@ -4,6 +4,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.RepeatedTest;
 import org.junit.jupiter.api.Test;
+import transaction.Transaction;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -11,7 +12,7 @@ class BankAccountTest {
     private BankAccount account;
 
     @Nested
-    class DepositTets {
+    class DepositTests {
 
         @BeforeEach void beforeEach () {
             account = new BankAccount();
@@ -23,6 +24,14 @@ class BankAccountTest {
             account.deposit(100.00);
             assertEquals(100.00, account.getBalance());
             assertEquals(1, account.getTransactions().size());
+        }
+
+        @Test
+        void depositType() {
+            account.deposit(100.00);
+            assertEquals(100.00, account.getBalance());
+            assertEquals(1, account.getTransactions().size());
+            assertEquals(Transaction.TransactionType.DEPOSIT, account.getTransactions().get(0).getCurrentType());
         }
 
         @RepeatedTest(10)
@@ -56,7 +65,7 @@ class BankAccountTest {
         }
 
         @Test
-        void depositingWrongDecimal() {
+        void depositingMoreThanTwoDecimals() {
             account.deposit(100.005);
             assertEquals(0, account.getBalance());
             assertEquals(0, account.getTransactions().size());
@@ -65,7 +74,7 @@ class BankAccountTest {
     }
 
     @Nested
-    class WithDrawTests {
+    class WithdrawTests {
         @BeforeEach void beforeEach() {
             account = new BankAccount();
             assertEquals(0, account.getBalance());
@@ -75,21 +84,29 @@ class BankAccountTest {
 
         @Test
         void testWithdraw50() {
-            account.withdraw(50);
-            assertEquals(50, account.getBalance());
+            assertTrue(account.withdraw(50.00));
+            assertEquals(50.00, account.getBalance());
             assertEquals(2, account.getTransactions().size());
         }
 
         @Test
+        void withDrawType() {
+            account.withdraw(50.00);
+            assertEquals(50.00, account.getBalance());
+            assertEquals(2, account.getTransactions().size());
+            assertEquals(Transaction.TransactionType.WITHDRAW, account.getTransactions().get(1).getCurrentType());
+        }
+
+        @Test
         void testWithdrawNegative() {
-            account.withdraw(-50);
+            assertFalse(account.withdraw(-50));
             assertEquals(100, account.getBalance());
             assertEquals(1, account.getTransactions().size());
         }
 
         @RepeatedTest(10)
         void withdrawing10Repeated() {
-            account.withdraw(10.00);
+            assertTrue(account.withdraw(10.00));
             assertEquals(90, account.getBalance());
             assertEquals(2, account.getTransactions().size());
         }
@@ -97,7 +114,7 @@ class BankAccountTest {
         @Test
         void withdrawing10FiveTimes() {
             for (int index = 0; index < 5;index++){
-                account.withdraw(10.00);
+                assertTrue(account.withdraw(10.00));
             }
             assertEquals(50.00, account.getBalance());
             assertEquals(6, account.getTransactions().size());
@@ -105,21 +122,21 @@ class BankAccountTest {
 
         @Test
         void testWithdrawOverBalance() {
-            account.withdraw(120.00);
+            assertFalse(account.withdraw(120.00));
             assertEquals(100.00, account.getBalance());
             assertEquals(1, account.getTransactions().size());
         }
 
         @Test
         void testWithdrawZero() {
-            account.withdraw(0);
+            assertFalse(account.withdraw(0));
             assertEquals(100, account.getBalance());
             assertEquals(1, account.getTransactions().size());
         }
 
         @Test
-        void depositingWrongDecimal() {
-            account.withdraw(100.005);
+        void withdrawingMoreThanTwoDecimals() {
+            assertFalse(account.withdraw(50.005));
             assertEquals(100.00, account.getBalance());
             assertEquals(1, account.getTransactions().size());
         }
