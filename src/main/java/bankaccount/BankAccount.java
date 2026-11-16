@@ -23,6 +23,10 @@ public class BankAccount {
         return this.accountNumber;
     }
 
+    public ArrayList<Transaction> getTransactions() {
+        return transactions;
+    }
+
     public void deposit(double amount){
         deposit(amount, Transaction.TransactionType.DEPOSIT);
     };
