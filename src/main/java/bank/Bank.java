@@ -4,6 +4,7 @@ import bankaccount.BankAccount;
 import transaction.Transaction;
 import user.User;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 
 public class Bank {
@@ -66,7 +67,7 @@ public class Bank {
         return result;
     };
 
-    public void transfer(String destinationAccount,double amount) {
+    public void transfer(String destinationAccount, BigDecimal amount) {
         User source = this.getLoggedUser();
         User destination = this.findUser(destinationAccount);
         if(destination == null)  {
@@ -78,7 +79,7 @@ public class Bank {
             System.out.println("Transaction failed, cant transfer to self");
         }
         else if(!source.getBankAccount().withdraw(amount, Transaction.TransactionType.TRANSFERSOURCE) ){
-            if (amount <= 0.0) {
+            if (amount.compareTo(BigDecimal.ZERO) <= 0.0) {
                 System.out.println("Transaction canceled, invalid amount");
             } else  {
                 System.out.println("Transaction canceled, insufficient funds");

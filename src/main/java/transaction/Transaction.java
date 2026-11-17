@@ -1,10 +1,11 @@
 package transaction;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 
 public class Transaction {
     private LocalDate time;
-    private double amount;
+    private BigDecimal amount;
     private String description;
     public enum TransactionType {
         WITHDRAW,
@@ -15,12 +16,12 @@ public class Transaction {
     }
     private TransactionType currentType = TransactionType.INVALID;
 
-    public Transaction(double amount){
+    public Transaction(BigDecimal amount){
         this.time = LocalDate.now();
         this.amount = amount;
     }
 
-    public double getAmount() {
+    public BigDecimal getAmount() {
         return this.amount;
     }
 

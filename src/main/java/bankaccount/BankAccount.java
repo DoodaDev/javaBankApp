@@ -1,21 +1,22 @@
 package bankaccount;
 
 import transaction.Transaction;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.UUID;
 
 public class BankAccount {
-    private String accountNumber;
-    private double balance;
+    private final String accountNumber;
+    private BigDecimal balance;
     private ArrayList<Transaction> transactions;
 
     public BankAccount() {
         this.accountNumber = UUID.randomUUID().toString();
-        this.balance = 0.0;
+        this.balance = new BigDecimal("0.00");
         this.transactions = new ArrayList<>();
     }
 
-    public double getBalance(){
+    public BigDecimal getBalance(){
         return this.balance;
     }
 
@@ -27,36 +28,42 @@ public class BankAccount {
         return transactions;
     }
 
-    public void deposit(double amount){
+    public void deposit(BigDecimal amount){
         deposit(amount, Transaction.TransactionType.DEPOSIT);
     };
 
-    public void deposit(double amount, Transaction.TransactionType type){
-        if (amount <= 0.0) {
-            System.out.println("Amount must be a Value Higher then zero");
+    public void deposit(BigDecimal amount, Transaction.TransactionType type){
+        if (amount.compareTo(BigDecimal.ZERO) <= 0) {
+            System.out.println("Amount must be a Value Higher then zero.");
+        }  else if (amount.scale() > 2) {
+            System.out.println("Amount cannot have more than to Decimal Places.");
         }
         else  {
             Transaction transaction = new Transaction(amount);
             transaction.setTransferType(type);
             this.transactions.add(transaction);
-            this.balance = this.balance + amount;
+            this.balance = this.balance.add(amount);
         }
     }
 
-    public boolean withdraw(double amount){
+    public boolean withdraw(BigDecimal amount){
        return withdraw(amount, Transaction.TransactionType.WITHDRAW);
     };
 
-    public boolean withdraw(double amount, Transaction.TransactionType type){
-        if (amount <= 0.0) {
+    public boolean withdraw(BigDecimal amount, Transaction.TransactionType type){
+        if (amount.compareTo(BigDecimal.ZERO) <= 0) {
             System.out.println("Amount must be a Value Higher then zero");
             return false;
         }
-        if (this.balance >= amount) {
+        if (amount.scale() > 2) {
+            System.out.println("Amount cannot have more than 2 Decimal Places");
+            return false;
+        }
+        if (this.balance.compareTo(amount) >= 0) {
             Transaction transaction = new Transaction(amount);
             transaction.setTransferType(type);
             this.transactions.add(transaction);
-            this.balance = this.balance - amount;
+            this.balance = this.balance.subtract(amount);
             return true;
         } else {
             System.out.println("Insufficient Balance, cant withdraw given amount");

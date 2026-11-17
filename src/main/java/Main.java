@@ -1,6 +1,7 @@
 import bank.Bank;
 import bankaccount.BankAccount;
 
+import java.math.BigDecimal;
 import java.util.Scanner;
 
 
@@ -17,7 +18,7 @@ public class Main {
                     System.out.println("Invalid Input");
                     userInput.next();
                 }
-                double amount = userInput.nextDouble();
+                BigDecimal amount = userInput.nextBigDecimal();
                 userInput.nextLine();
                 account.deposit(amount);
 
@@ -28,7 +29,7 @@ public class Main {
                     System.out.println("Invalid Input");
                     userInput.next();
                 }
-                double amount = userInput.nextDouble();
+                BigDecimal amount = userInput.nextBigDecimal();
                 userInput.nextLine();
                 account.withdraw(amount);
             }
@@ -40,7 +41,7 @@ public class Main {
                     System.out.println("Invalid Input");
                     userInput.next();
                 }
-                double amount = userInput.nextDouble();
+                BigDecimal amount = userInput.nextBigDecimal();
                 userInput.nextLine();
                 bank.transfer(target,amount);
             }

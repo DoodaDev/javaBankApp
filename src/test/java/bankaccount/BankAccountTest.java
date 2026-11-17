@@ -6,6 +6,8 @@ import org.junit.jupiter.api.RepeatedTest;
 import org.junit.jupiter.api.Test;
 import transaction.Transaction;
 
+import java.math.BigDecimal;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class BankAccountTest {
@@ -16,58 +18,66 @@ class BankAccountTest {
 
         @BeforeEach void beforeEach () {
             account = new BankAccount();
-            assertEquals(0, account.getBalance());
+            BigDecimal expectedStart = new BigDecimal("0.00");
+            assertEquals(expectedStart, account.getBalance());
         }
 
         @Test
         void depositing100() {
-            account.deposit(100.00);
-            assertEquals(100.00, account.getBalance());
+            account.deposit(new BigDecimal("100.00"));
+            BigDecimal expected = new BigDecimal("100.00");
+            assertEquals(expected, account.getBalance());
             assertEquals(1, account.getTransactions().size());
         }
 
         @Test
         void depositType() {
-            account.deposit(100.00);
-            assertEquals(100.00, account.getBalance());
+            account.deposit(new BigDecimal("100.00"));
+            BigDecimal expected = new BigDecimal("100.00");
+            assertEquals(expected, account.getBalance());
             assertEquals(1, account.getTransactions().size());
             assertEquals(Transaction.TransactionType.DEPOSIT, account.getTransactions().get(0).getCurrentType());
         }
 
         @RepeatedTest(10)
         void depositing100Repeated() {
-            account.deposit(100.00);
-            assertEquals(100, account.getBalance());
+            account.deposit(new BigDecimal("100.00"));
+            BigDecimal expected = new BigDecimal("100.00");
+            assertEquals(expected, account.getBalance());
             assertEquals(1, account.getTransactions().size());
         }
 
         @Test
         void depositing100FiveTimes() {
             for (int index = 0; index < 5;index++){
-                account.deposit(100);
+                account.deposit(new BigDecimal("100.00"));
             }
-            assertEquals(500.00, account.getBalance());
+            BigDecimal expected = new BigDecimal("500.00");
+            assertEquals(expected, account.getBalance());
             assertEquals(5, account.getTransactions().size());
         }
 
         @Test
         void depositingZero() {
-            account.deposit(0);
-            assertEquals(0, account.getBalance());
+            account.deposit(BigDecimal.ZERO);
+            BigDecimal expected = new BigDecimal("0.00");
+            assertEquals(expected, account.getBalance());
             assertEquals(0, account.getTransactions().size());
         }
 
         @Test
         void depositingNegativeAmount() {
-            account.deposit(-100);
-            assertEquals(0, account.getBalance());
+            account.deposit(new BigDecimal("-100"));
+            BigDecimal expected = new BigDecimal("0.00");
+            assertEquals(expected, account.getBalance());
             assertEquals(0, account.getTransactions().size());
         }
 
         @Test
         void depositingMoreThanTwoDecimals() {
-            account.deposit(100.005);
-            assertEquals(0, account.getBalance());
+            account.deposit(new BigDecimal("100.005"));
+            BigDecimal expected = new BigDecimal("0.00");
+            assertEquals(expected, account.getBalance());
             assertEquals(0, account.getTransactions().size());
         }
 
@@ -77,67 +87,78 @@ class BankAccountTest {
     class WithdrawTests {
         @BeforeEach void beforeEach() {
             account = new BankAccount();
-            assertEquals(0, account.getBalance());
-            account.deposit(100);
-            assertEquals(100, account.getBalance());
+            BigDecimal expectedStart = new BigDecimal("0.00");
+            assertEquals(expectedStart, account.getBalance());
+            account.deposit(new BigDecimal("100.00"));
+            BigDecimal expected = new BigDecimal("100.00");
+            assertEquals(expected, account.getBalance());
         }
 
         @Test
         void testWithdraw50() {
-            assertTrue(account.withdraw(50.00));
-            assertEquals(50.00, account.getBalance());
+            assertTrue(account.withdraw(new BigDecimal("50.00")));
+            BigDecimal expected = new BigDecimal("50.00");
+            assertEquals(expected, account.getBalance());
             assertEquals(2, account.getTransactions().size());
         }
 
         @Test
         void withDrawType() {
-            account.withdraw(50.00);
-            assertEquals(50.00, account.getBalance());
+            account.withdraw(new BigDecimal("50.00"));
+            BigDecimal expected = new BigDecimal("50.00");
+            assertEquals(expected, account.getBalance());
             assertEquals(2, account.getTransactions().size());
             assertEquals(Transaction.TransactionType.WITHDRAW, account.getTransactions().get(1).getCurrentType());
         }
 
         @Test
         void testWithdrawNegative() {
-            assertFalse(account.withdraw(-50));
-            assertEquals(100, account.getBalance());
+            assertFalse(account.withdraw(new BigDecimal("-50")));
+            BigDecimal expected = new BigDecimal("100.00");
+            assertEquals(expected, account.getBalance());
             assertEquals(1, account.getTransactions().size());
         }
 
         @RepeatedTest(10)
         void withdrawing10Repeated() {
-            assertTrue(account.withdraw(10.00));
-            assertEquals(90, account.getBalance());
+            assertTrue(account.withdraw(new BigDecimal("10.00")));
+            BigDecimal expected = new BigDecimal("90.00");
+            assertEquals(expected, account.getBalance());
             assertEquals(2, account.getTransactions().size());
         }
 
         @Test
         void withdrawing10FiveTimes() {
             for (int index = 0; index < 5;index++){
-                assertTrue(account.withdraw(10.00));
+                assertTrue(account.withdraw(new BigDecimal("10.00")));
             }
-            assertEquals(50.00, account.getBalance());
+            BigDecimal expected = new BigDecimal("50.00");
+            assertEquals(expected, account.getBalance());
             assertEquals(6, account.getTransactions().size());
         }
 
         @Test
         void testWithdrawOverBalance() {
-            assertFalse(account.withdraw(120.00));
-            assertEquals(100.00, account.getBalance());
+            assertFalse(account.withdraw(new BigDecimal("120.00")));
+            BigDecimal expected = new BigDecimal("100.00");
+            assertEquals(expected, account.getBalance());
             assertEquals(1, account.getTransactions().size());
         }
 
         @Test
         void testWithdrawZero() {
-            assertFalse(account.withdraw(0));
-            assertEquals(100, account.getBalance());
+            assertFalse(account.withdraw(BigDecimal.ZERO));
+            assertFalse(account.withdraw(new BigDecimal("0.0")));
+            BigDecimal expected = new BigDecimal("100.00");
+            assertEquals(expected, account.getBalance());
             assertEquals(1, account.getTransactions().size());
         }
 
         @Test
         void withdrawingMoreThanTwoDecimals() {
-            assertFalse(account.withdraw(50.005));
-            assertEquals(100.00, account.getBalance());
+            assertFalse(account.withdraw(new BigDecimal("50.005")));
+            BigDecimal expected = new BigDecimal("100.00");
+            assertEquals(expected, account.getBalance());
             assertEquals(1, account.getTransactions().size());
         }
     }
