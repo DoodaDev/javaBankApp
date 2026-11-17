@@ -1,14 +1,17 @@
 package bankaccount;
 
+import org.slf4j.LoggerFactory;
+import org.slf4j.Logger;
 import transaction.Transaction;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.UUID;
 
 public class BankAccount {
+    private final Logger logger = LoggerFactory.getLogger(BankAccount.class);
     private final String accountNumber;
     private BigDecimal balance;
-    private ArrayList<Transaction> transactions;
+    private final ArrayList<Transaction> transactions;
 
     public BankAccount() {
         this.accountNumber = UUID.randomUUID().toString();
@@ -30,13 +33,13 @@ public class BankAccount {
 
     public void deposit(BigDecimal amount){
         deposit(amount, Transaction.TransactionType.DEPOSIT);
-    };
+    }
 
     public void deposit(BigDecimal amount, Transaction.TransactionType type){
         if (amount.compareTo(BigDecimal.ZERO) <= 0) {
-            System.out.println("Amount must be a Value Higher then zero.");
+            logger.info("Amount must be a Value Higher then zero.");
         }  else if (amount.scale() > 2) {
-            System.out.println("Amount cannot have more than to Decimal Places.");
+            logger.info("Amount cannot have more than to Decimal Places.");
         }
         else  {
             Transaction transaction = new Transaction(amount);
@@ -48,15 +51,15 @@ public class BankAccount {
 
     public boolean withdraw(BigDecimal amount){
        return withdraw(amount, Transaction.TransactionType.WITHDRAW);
-    };
+    }
 
     public boolean withdraw(BigDecimal amount, Transaction.TransactionType type){
         if (amount.compareTo(BigDecimal.ZERO) <= 0) {
-            System.out.println("Amount must be a Value Higher then zero");
+            logger.info("Amount must be a Value higher than Zero");
             return false;
         }
         if (amount.scale() > 2) {
-            System.out.println("Amount cannot have more than 2 Decimal Places");
+            logger.info("Amount cannot have more than 2 Decimal Places");
             return false;
         }
         if (this.balance.compareTo(amount) >= 0) {
@@ -66,18 +69,19 @@ public class BankAccount {
             this.balance = this.balance.subtract(amount);
             return true;
         } else {
-            System.out.println("Insufficient Balance, cant withdraw given amount");
+            logger.info("Insufficient Balance, cant withdraw given amount");
             return false;
         }
-    };
+    }
 
     public void showTransactionHistory(){
         if (this.transactions.isEmpty()) {
-            System.out.println("No Transaction History on this Account");
+            logger.warn("No Transaction History on this Account");
         } else {
             for (Transaction item: this.transactions){
-                System.out.println("Transactions Date: " + item.getTime() + " Amount: " + item.getAmount() + " Description: " + item.getDescription());
+                logger.info("Transactions Date:  {}  Amount: {} Description: {}",
+                        item.getTime(),item.getAmount(),item.getDescription());
             }
         }
-    };
+    }
 }

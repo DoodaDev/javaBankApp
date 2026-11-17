@@ -4,8 +4,8 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 
 public class Transaction {
-    private LocalDate time;
-    private BigDecimal amount;
+    private final LocalDate time;
+    private final BigDecimal amount;
     private String description;
     public enum TransactionType {
         WITHDRAW,
