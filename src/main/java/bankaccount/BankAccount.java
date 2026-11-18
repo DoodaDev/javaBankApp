@@ -40,8 +40,9 @@ public class BankAccount {
             logger.info("Amount must be a Value Higher then zero.");
         }  else if (amount.scale() > 2) {
             logger.info("Amount cannot have more than to Decimal Places.");
-        }
-        else  {
+        } else if (type != Transaction.TransactionType.DEPOSIT) {
+            logger.error("Invalid Transaction Type was given to Deposit");
+        } else  {
             Transaction transaction = new Transaction(amount);
             transaction.setTransferType(type);
             this.transactions.add(transaction);
@@ -56,6 +57,9 @@ public class BankAccount {
     public boolean withdraw(BigDecimal amount, Transaction.TransactionType type){
         if (amount.compareTo(BigDecimal.ZERO) <= 0) {
             logger.info("Amount must be a Value higher than Zero");
+            return false;
+        } else if (type != Transaction.TransactionType.WITHDRAW) {
+            logger.error("Invalid Transaction Type was given to Withdraw");
             return false;
         }
         if (amount.scale() > 2) {

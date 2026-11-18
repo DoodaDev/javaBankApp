@@ -14,7 +14,7 @@ public class Main {
             userInput.nextLine();
             if (input == 1) {
                 System.out.println("What amount do you want to deposit ?");
-                while (!userInput.hasNextDouble()) {
+                while (!userInput.hasNextBigDecimal()) {
                     System.out.println("Invalid Input");
                     userInput.next();
                 }
@@ -25,7 +25,7 @@ public class Main {
             }
             else if (input == 2) {
                 System.out.println("What amount do you want to withdraw ?");
-                while (!userInput.hasNextDouble()) {
+                while (!userInput.hasNextBigDecimal()) {
                     System.out.println("Invalid Input");
                     userInput.next();
                 }
@@ -37,7 +37,7 @@ public class Main {
                 System.out.println("Where do you want to Transfer ?");
                 String target = userInput.nextLine();
                 System.out.println("What  amount do you want to transfer?");
-                while (!userInput.hasNextDouble()) {
+                while (!userInput.hasNextBigDecimal()) {
                     System.out.println("Invalid Input");
                     userInput.next();
                 }

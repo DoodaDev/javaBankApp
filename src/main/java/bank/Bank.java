@@ -81,6 +81,8 @@ public class Bank {
         else if(!source.getBankAccount().withdraw(amount, Transaction.TransactionType.TRANSFERSOURCE) ){
             if (amount.compareTo(BigDecimal.ZERO) <= 0.0) {
                 System.out.println("Transaction canceled, invalid amount");
+            } else if (amount.scale() > 2) {
+                System.out.println("Amount cannot have more than to Decimal Places.");
             } else  {
                 System.out.println("Transaction canceled, insufficient funds");
             }

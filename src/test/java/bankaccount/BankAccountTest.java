@@ -4,6 +4,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.RepeatedTest;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EmptySource;
+import org.junit.jupiter.params.provider.EnumSource;
 import transaction.Transaction;
 
 import java.math.BigDecimal;
@@ -79,6 +82,20 @@ class BankAccountTest {
             BigDecimal expected = new BigDecimal("0.00");
             assertEquals(expected, account.getBalance());
             assertEquals(0, account.getTransactions().size());
+        }
+
+        @ParameterizedTest
+        @EnumSource(
+                value = Transaction.TransactionType.class,
+                mode = EnumSource.Mode.EXCLUDE,
+                names = "DEPOSIT"
+        ) void rejectIncorrectTypes(Transaction.TransactionType type){
+            account.deposit(new BigDecimal("100.00"));
+            account.deposit(new BigDecimal("50"),type);
+
+            BigDecimal expected = new BigDecimal("100.00");
+            assertEquals(expected, account.getBalance());
+            assertEquals(1, account.getTransactions().size());
         }
 
     }
@@ -157,6 +174,18 @@ class BankAccountTest {
         @Test
         void withdrawingMoreThanTwoDecimals() {
             assertFalse(account.withdraw(new BigDecimal("50.005")));
+            BigDecimal expected = new BigDecimal("100.00");
+            assertEquals(expected, account.getBalance());
+            assertEquals(1, account.getTransactions().size());
+        }
+
+        @ParameterizedTest
+        @EnumSource(
+                value = Transaction.TransactionType.class,
+                mode = EnumSource.Mode.EXCLUDE,
+                names = "WITHDRAW"
+        ) void rejectIncorrectTypes(Transaction.TransactionType type){
+            account.withdraw(new BigDecimal("50"),type);
             BigDecimal expected = new BigDecimal("100.00");
             assertEquals(expected, account.getBalance());
             assertEquals(1, account.getTransactions().size());
