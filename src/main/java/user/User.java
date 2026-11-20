@@ -3,9 +3,9 @@ package user;
 import bankaccount.BankAccount;
 
 public class User {
-    private String name;
-    private String password;
-    private BankAccount bankaccount;
+    private final String name;
+    private final String password;
+    private final BankAccount bankaccount;
 
     public User(String name, String password, BankAccount  bankaccount) {
         this.name = name;
@@ -22,6 +22,6 @@ public class User {
 
     public BankAccount getBankAccount(){
         return this.bankaccount;
-    };
+    }
 
 }

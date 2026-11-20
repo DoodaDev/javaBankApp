@@ -37,9 +37,9 @@ public class BankAccount {
 
     public void deposit(BigDecimal amount, Transaction.TransactionType type){
         if (amount.compareTo(BigDecimal.ZERO) <= 0) {
-            logger.info("Amount must be a Value Higher then zero.");
+            logger.error("Amount must be a Value Higher then zero.");
         }  else if (amount.scale() > 2) {
-            logger.info("Amount cannot have more than to Decimal Places.");
+            logger.error("Amount cannot have more than to Decimal Places.");
         } else if (type != Transaction.TransactionType.DEPOSIT) {
             logger.error("Invalid Transaction Type was given to Deposit");
         } else  {
@@ -56,14 +56,14 @@ public class BankAccount {
 
     public boolean withdraw(BigDecimal amount, Transaction.TransactionType type){
         if (amount.compareTo(BigDecimal.ZERO) <= 0) {
-            logger.info("Amount must be a Value higher than Zero");
+            logger.error("Amount must be a Value higher than Zero");
             return false;
         } else if (type != Transaction.TransactionType.WITHDRAW) {
             logger.error("Invalid Transaction Type was given to Withdraw");
             return false;
         }
         if (amount.scale() > 2) {
-            logger.info("Amount cannot have more than 2 Decimal Places");
+            logger.error("Amount cannot have more than 2 Decimal Places");
             return false;
         }
         if (this.balance.compareTo(amount) >= 0) {
@@ -73,7 +73,7 @@ public class BankAccount {
             this.balance = this.balance.subtract(amount);
             return true;
         } else {
-            logger.info("Insufficient Balance, cant withdraw given amount");
+            logger.error("Insufficient Balance, cant withdraw given amount");
             return false;
         }
     }
