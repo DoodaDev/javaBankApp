@@ -43,7 +43,7 @@ public class Main {
                 }
                 BigDecimal amount = userInput.nextBigDecimal();
                 userInput.nextLine();
-                bank.transfer(target,amount);
+                bank.forwardingTransfer(target,amount);
             }
             else if (input == 4) {
                 account.showTransactionHistory();

@@ -20,10 +20,11 @@ public class Bank {
         return this.loggedUser;
     }
 
-    public void createUser(String name, String password){
+    public BankAccount createUser(String name, String password){
         BankAccount newAccount = new BankAccount();
         User newUser = new User(name, password, newAccount);
         users.add(newUser);
+        return newAccount;
     }
 
     public void login(String name,String password){
@@ -67,7 +68,7 @@ public class Bank {
         return result;
     };
 
-    public void transfer(String destinationAccount, BigDecimal amount) {
+    public void forwardingTransfer(String destinationAccount, BigDecimal amount) {
         User source = this.getLoggedUser();
         User destination = this.findUser(destinationAccount);
         if(destination == null)  {
@@ -77,18 +78,8 @@ public class Bank {
         }
         else if(destination == source) {
             System.out.println("Transaction failed, cant transfer to self");
-        }
-        else if(!source.getBankAccount().withdraw(amount, Transaction.TransactionType.TRANSFERSOURCE) ){
-            if (amount.compareTo(BigDecimal.ZERO) <= 0.0) {
-                System.out.println("Transaction canceled, invalid amount");
-            } else if (amount.scale() > 2) {
-                System.out.println("Amount cannot have more than to Decimal Places.");
-            } else  {
-                System.out.println("Transaction canceled, insufficient funds");
-            }
         } else {
-            destination.getBankAccount().deposit(amount, Transaction.TransactionType.TRANSFERDESTINATION);
-            System.out.println("Transaction successfully deposited to " + destination.getName());
+            source.getBankAccount().transferTo(amount,destination.getBankAccount());
         }
     }
 }

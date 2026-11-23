@@ -1,5 +1,6 @@
 package bankaccount;
 
+import bank.Bank;
 import org.slf4j.LoggerFactory;
 import org.slf4j.Logger;
 import transaction.Transaction;
@@ -75,6 +76,25 @@ public class BankAccount {
         } else {
             logger.error("Insufficient Balance, cant withdraw given amount");
             return false;
+        }
+    }
+
+    public boolean transferTo(BigDecimal amount,BankAccount destination){
+           if(!this.withdraw(amount, Transaction.TransactionType.TRANSFERSOURCE) ){
+            if (amount.compareTo(BigDecimal.ZERO) <= 0.0) {
+                System.out.println("Transaction canceled, invalid amount");
+                return false;
+            } else if (amount.scale() > 2) {
+                System.out.println("Amount cannot have more than to Decimal Places.");
+                return false;
+            } else  {
+                System.out.println("Transaction canceled, insufficient funds");
+                return false;
+            }
+        } else {
+            destination.deposit(amount, Transaction.TransactionType.TRANSFERDESTINATION);
+            System.out.println("Transaction successfully deposited Transfered ");
+            return  true;
         }
     }
 
