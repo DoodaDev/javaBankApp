@@ -7,7 +7,6 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
-
 import java.math.BigDecimal;
 
 
@@ -18,7 +17,6 @@ class BankTest {
 
     @Nested
     class TransferTests {
-
         @BeforeEach
         void setUp () {
             testUser.deposit(new BigDecimal("100.00"));
@@ -29,7 +27,7 @@ class BankTest {
 
         @Test
         void transfer50 () {
-            testBank.transfer("SecondTestUser", new BigDecimal("50.00"));
+            testBank.forwardingTransfer("SecondTestUser", new BigDecimal("50.00"));
              BigDecimal expected = new BigDecimal("50.00");
             assertEquals(expected, testUser.getBalance());
             assertEquals(expected, secondTestUser.getBalance());
