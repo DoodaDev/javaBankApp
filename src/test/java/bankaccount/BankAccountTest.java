@@ -88,7 +88,7 @@ class BankAccountTest {
         @EnumSource(
                 value = Transaction.TransactionType.class,
                 mode = EnumSource.Mode.EXCLUDE,
-                names = "DEPOSIT"
+                names = {"DEPOSIT", "TRANSFERDESTINATION"}
         ) void rejectIncorrectTypes(Transaction.TransactionType type){
             account.deposit(new BigDecimal("100.00"));
             account.deposit(new BigDecimal("50"),type);
@@ -183,12 +183,42 @@ class BankAccountTest {
         @EnumSource(
                 value = Transaction.TransactionType.class,
                 mode = EnumSource.Mode.EXCLUDE,
-                names = "WITHDRAW"
+                names = {"WITHDRAW", "TRANSFERSOURCE"}
         ) void rejectIncorrectTypes(Transaction.TransactionType type){
             account.withdraw(new BigDecimal("50"),type);
             BigDecimal expected = new BigDecimal("100.00");
             assertEquals(expected, account.getBalance());
             assertEquals(1, account.getTransactions().size());
+        }
+    }
+    @Nested
+    class TransferTests {
+        BankAccount accountSource = new BankAccount();
+        BankAccount accountDestination = new BankAccount();
+        @BeforeEach void beforeEach() {
+            BigDecimal expectedStart = new BigDecimal("0.00");
+            assertEquals(expectedStart, accountSource.getBalance());
+            accountSource.deposit(new BigDecimal("100.00"));
+            BigDecimal expected = new BigDecimal("100.00");
+            assertEquals(expected, accountSource.getBalance());
+        }
+
+        @Test
+        void transferMoney() {
+            BigDecimal expected= new BigDecimal("50.00");
+            assertTrue(accountSource.transferTo(new BigDecimal("50.00"), accountDestination));
+            assertEquals(expected, accountSource.getBalance());
+            assertEquals(expected, accountDestination.getBalance());
+            assertEquals(Transaction.TransactionType.TRANSFERSOURCE, accountSource.getTransactions().get(1).getCurrentType());
+            assertEquals(Transaction.TransactionType.TRANSFERDESTINATION, accountDestination.getTransactions().getFirst().getCurrentType());
+        }
+
+        @Test
+        void transferToNull() {
+            BigDecimal expected= new BigDecimal("100.00");
+            assertFalse(accountSource.transferTo(new BigDecimal("50.00"), null));
+            assertEquals(expected, accountSource.getBalance());
+            assertEquals(1, accountSource.getTransactions().size());
         }
     }
 }

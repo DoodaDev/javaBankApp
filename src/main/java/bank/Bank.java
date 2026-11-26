@@ -78,8 +78,8 @@ public class Bank {
         }
         else if(destination == source) {
             System.out.println("Transaction failed, cant transfer to self");
-        } else {
-            source.getBankAccount().transferTo(amount,destination.getBankAccount());
+        } else if (!source.getBankAccount().transferTo(amount,destination.getBankAccount())){
+            System.out.println("Transaction could not be completed.");
         }
     }
 }

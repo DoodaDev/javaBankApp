@@ -41,7 +41,7 @@ public class BankAccount {
             logger.error("Amount must be a Value Higher then zero.");
         }  else if (amount.scale() > 2) {
             logger.error("Amount cannot have more than to Decimal Places.");
-        } else if (type != Transaction.TransactionType.DEPOSIT) {
+        } else if (type != Transaction.TransactionType.DEPOSIT  && type != Transaction.TransactionType.TRANSFERDESTINATION) {
             logger.error("Invalid Transaction Type was given to Deposit");
         } else  {
             Transaction transaction = new Transaction(amount);
@@ -59,41 +59,34 @@ public class BankAccount {
         if (amount.compareTo(BigDecimal.ZERO) <= 0) {
             logger.error("Amount must be a Value higher than Zero");
             return false;
-        } else if (type != Transaction.TransactionType.WITHDRAW) {
-            logger.error("Invalid Transaction Type was given to Withdraw");
-            return false;
-        }
-        if (amount.scale() > 2) {
+        } else if(amount.scale() > 2) {
             logger.error("Amount cannot have more than 2 Decimal Places");
             return false;
-        }
-        if (this.balance.compareTo(amount) >= 0) {
+        } else if (this.balance.compareTo(amount) < 0){
+            logger.error("Insufficient Balance, cant withdraw given amount");
+            return false;
+        }  else if (type != Transaction.TransactionType.WITHDRAW && type != Transaction.TransactionType.TRANSFERSOURCE) {
+            logger.error("Invalid Transaction Type was given to Withdraw");
+            return false;
+        }  else {
             Transaction transaction = new Transaction(amount);
             transaction.setTransferType(type);
             this.transactions.add(transaction);
             this.balance = this.balance.subtract(amount);
             return true;
-        } else {
-            logger.error("Insufficient Balance, cant withdraw given amount");
-            return false;
         }
     }
 
-    public boolean transferTo(BigDecimal amount,BankAccount destination){
-           if(!this.withdraw(amount, Transaction.TransactionType.TRANSFERSOURCE) ){
-            if (amount.compareTo(BigDecimal.ZERO) <= 0.0) {
-                System.out.println("Transaction canceled, invalid amount");
-                return false;
-            } else if (amount.scale() > 2) {
-                System.out.println("Amount cannot have more than to Decimal Places.");
-                return false;
-            } else  {
-                System.out.println("Transaction canceled, insufficient funds");
-                return false;
-            }
+    public boolean transferTo(BigDecimal amount, BankAccount destination){
+        if (destination == null) {
+            logger.error("Transfer Destination was NULL");
+            return false;
+        } else if(!this.withdraw(amount, Transaction.TransactionType.TRANSFERSOURCE) ){
+               logger.error("Withdrawing failed, Transfer canceled");
+               return false;
         } else {
             destination.deposit(amount, Transaction.TransactionType.TRANSFERDESTINATION);
-            System.out.println("Transaction successfully deposited Transfered ");
+            logger.info("Transaction successfully deposited");
             return  true;
         }
     }
